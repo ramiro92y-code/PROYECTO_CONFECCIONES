@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costos de Producción | Sistema de Gestión</title>
+    <link rel="stylesheet" href="../css/style.css?v=2.6">
+</head>
+<body>
+
+    <!-- TOPBAR (oculto al imprimir) -->
+    <header class="topbar no-print">
+        <div>
+            <h1>💰 Liquidación y Hoja de Costos</h1>
+            <p>Consolidación de Materia Prima (MPD), Mano de Obra (MOD) y Costos Indirectos (CIF)</p>
+        </div>
+        <div class="user-section">
+            <span class="user-badge" id="usuarioActivo">Usuario: Administrador</span>
+            <span class="badge badge-activo" id="rolActivo">Rol: Administrador</span>
+            <button id="btnCerrarSesion" class="btn btn-secondary">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <!--
+         MEMBRETE DE IMPRESIÓN — Solo visible al usar Ctrl+P
+         (Para el listado general de costos)
+     -->
+    <div class="print-membrete" id="membrete-costos">
+        <div class="print-membrete-logo">
+            <span style="font-size: 32px; line-height: 1;">💰</span>
+            <div>
+                <div class="print-empresa">SISTEMA DE GESTIÓN DE PRODUCCIÓN Y COSTOS</div>
+                <div class="print-subtitulo">Talleres de Confección y Manufactura — Viacha, Bolivia</div>
+            </div>
+        </div>
+        <div class="print-titulo-reporte">HOJA DE COSTOS DE FABRICACIÓN — LIQUIDACIÓN CONTABLE</div>
+        <div class="print-fecha" id="printFechaCostos">Fecha de impresión: —</div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="container">
+
+        <!-- NAVEGACIÓN (oculta al imprimir) -->
+        <nav class="no-print" style="margin-bottom: 20px; font-size: 14px;">
+            <a href="../index.html" style="color: #2563eb; text-decoration: none; font-weight: bold;">← Panel Principal</a>
+            <span style="color: #94a3b8; margin: 0 8px;">/</span>
+            <a href="produccion.html" style="color: #2563eb; text-decoration: none;">Producción</a>
+            <span style="color: #94a3b8; margin: 0 8px;">/</span>
+            <span style="color: #64748b; font-weight: bold;">Hoja de Costos</span>
+        </nav>
+
+        <div class="page-header no-print">
+            <div>
+                <h2>Consolidación y Liquidación Contable</h2>
+                <p>Determinación del Costo Unitario Real por prenda y fijación de Precio de Venta Sugerido.</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button id="btnImprimirCostos" class="btn btn-secondary">🖨️ Imprimir Reporte</button>
+                <button id="btnNuevo" class="btn btn-primary" style="background-color: #dc2626; border-color: #dc2626;">+ Liquidar Costos de Orden</button>
+            </div>
+        </div>
+
+        <!-- TARJETAS DE MÉTRICAS KPI (ocultas al imprimir) -->
+        <section class="kpi-grid no-print" style="margin-bottom: 25px;">
+            
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #fef2f2; color: #dc2626;">💵</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Costo Fabricación Total</span>
+                    <h3 class="kpi-value" id="kpiTotalFabricacion">0.00 Bs.</h3>
+                    <span class="kpi-sub">Total lotes liquidados</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #ecfdf5; color: #059669;">🧵</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Materia Prima (MPD)</span>
+                    <h3 class="kpi-value" id="kpiTotalMpd">0.00 Bs.</h3>
+                    <span class="kpi-sub">Insumos y telas consumidas</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #eff6ff; color: #2563eb;">👥</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Mano de Obra (MOD)</span>
+                    <h3 class="kpi-value" id="kpiTotalMod">0.00 Bs.</h3>
+                    <span class="kpi-sub">Jornales y destajos</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #fefce8; color: #ca8a04;">⚡</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Costos Indirectos (CIF)</span>
+                    <h3 class="kpi-value" id="kpiTotalCif">0.00 Bs.</h3>
+                    <span class="kpi-sub">Empaque, energía y avíos</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TOOLBAR (oculto al imprimir) -->
+        <section class="toolbar no-print">
+            <input type="search" id="buscarCosto" placeholder="Buscar por N° de orden o prenda...">
+            <span id="contadorCostos" style="font-size: 13px; color: #64748b; font-weight: bold; align-self: center;">Cargando...</span>
+        </section>
+
+        <!-- TABLA PRINCIPAL DE COSTOS -->
+        <section class="table-container">
+            <table class="crud-table" id="tablaCostos">
+                <thead>
+                    <tr>
+                        <th style="width: 40px;">#</th>
+                        <th>N° Orden</th>
+                        <th>Prenda Fabricada</th>
+                        <th style="text-align: right;">Cantidad</th>
+                        <th style="text-align: right;">Total MPD</th>
+                        <th style="text-align: right;">Total MOD</th>
+                        <th style="text-align: right;">Total CIF</th>
+                        <th style="text-align: right;">Costo Fabricación</th>
+                        <th style="text-align: right; color: #2563eb;">Costo Unit. Real</th>
+                        <th style="text-align: center;">Margen</th>
+                        <th style="text-align: right; color: #16a34a;">Precio Sugerido</th>
+                        <th class="no-print" style="text-align: center;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaBody"></tbody>
+            </table>
+            <p id="mensajeVacio" class="empty-message">No hay liquidaciones de costo registradas.</p>
+        </section>
+
+        <!-- FIRMAS LISTADO GENERAL (solo visible al imprimir página principal) -->
+        <div class="print-firmas" id="firmas-costos">
+            <div class="print-firmas-grid">
+                <div class="print-firma-item">
+                    <div class="print-firma-linea"></div>
+                    <div class="print-firma-nombre">Encargado de Costos</div>
+                    <div class="print-firma-cargo">Responsable Contable</div>
+                </div>
+                <div class="print-firma-item">
+                    <div class="print-firma-linea"></div>
+                    <div class="print-firma-nombre">Jefe de Producción</div>
+                    <div class="print-firma-cargo">Visto Bueno Producción</div>
+                </div>
+                <div class="print-firma-item">
+                    <div class="print-firma-linea"></div>
+                    <div class="print-firma-nombre">Gerente General</div>
+                    <div class="print-firma-cargo">Autorización y Firma</div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL 1: FORMULARIO DE LIQUIDACIÓN DE COSTOS -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal" style="max-width: 600px;">
+            <h3 id="modalTitulo">⚡ Liquidar Costos de Producción</h3>
+            <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">
+                Seleccione la orden y el sistema sumará automáticamente todos los insumos y la mano de obra registrada.
+            </p>
+
+            <form id="costosForm">
+                <input type="hidden" id="costoId">
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="orden_id">Orden de Producción a Liquidar *</label>
+                    <select id="orden_id" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                        <option value="">Cargando órdenes...</option>
+                    </select>
+                </div>
+
+                <!-- ALERTA DE CÁLCULO EN VIVO -->
+                <div id="boxCalculoAuto" style="display: none; background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px; border-radius: 6px; margin-bottom: 15px; font-size: 13px;">
+                    <div style="font-weight: bold; color: #166534; margin-bottom: 5px;">📊 Resumen automático desde taller:</div>
+                    <div id="detalleCalculoAuto" style="color: #334155;"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="total_mpd">Materia Prima Directa - MPD (Bs.) *</label>
+                        <input type="number" id="total_mpd" min="0" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="total_mod">Mano de Obra Directa - MOD (Bs.) *</label>
+                        <input type="number" id="total_mod" min="0" step="0.01" placeholder="0.00" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="total_cif">Costos Indirectos - CIF (Bs.) *</label>
+                        <div style="display: flex; gap: 6px;">
+                            <input type="number" id="total_cif" min="0" step="0.01" placeholder="0.00" required style="flex: 1;">
+                            <button type="button" id="btnGestionarCif" class="btn btn-secondary" style="font-size: 11px; padding: 6px 10px;" title="Ver y registrar gastos indirectos detallados">CIF Detalle</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="margen_utilidad_pct">Margen de Ganancia (%) *</label>
+                        <input type="number" id="margen_utilidad_pct" min="0" step="0.5" value="30.00" required>
+                    </div>
+                </div>
+
+                <!-- PREVIEW DE RESULTADOS -->
+                <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 6px; margin-top: 10px; margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="font-size: 13px; color: #64748b;">Costo Total Fabricación:</span>
+                        <strong id="previewCostoTotal" style="color: #1e293b;">0.00 Bs.</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="font-size: 13px; color: #64748b;">Costo Unitario por Prenda:</span>
+                        <strong id="previewCostoUnitario" style="color: #2563eb;">0.00 Bs.</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-size: 13px; color: #64748b;">Precio de Venta Sugerido:</span>
+                        <strong id="previewPrecioVenta" style="color: #16a34a; font-size: 16px;">0.00 Bs.</strong>
+                    </div>
+                </div>
+
+                <p id="formError" class="error-message"></p>
+
+                <div class="modal-buttons">
+                    <button type="button" id="btnCancelar" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" style="background-color: #dc2626; border-color: #dc2626;">Guardar y Liquidar Costo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: GESTIÓN DE COSTOS INDIRECTOS (CIF DETALLADO) -->
+    <div id="modalCifOverlay" class="modal-overlay">
+        <div class="modal" style="max-width: 600px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                <div>
+                    <h3>⚡ Gastos y Costos Indirectos (CIF)</h3>
+                    <p style="font-size: 13px; color: #64748b; margin-top: 4px;">Bolsas de empaque, lubricantes, energía eléctrica prorrateada y transporte.</p>
+                </div>
+                <button type="button" id="btnCerrarModalCif" class="btn btn-secondary" style="padding: 4px 10px;">✕</button>
+            </div>
+
+            <div class="table-container" style="max-height: 200px; overflow-y: auto; margin-bottom: 15px;">
+                <table class="data-table" style="font-size: 13px;">
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th style="text-align: right;">Monto (Bs.)</th>
+                            <th style="text-align: center;">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaCifBody"></tbody>
+                </table>
+                <p id="mensajeCifVacio" style="display: none; padding: 15px; text-align: center; color: #94a3b8;">
+                    No hay gastos indirectos registrados para esta orden.
+                </p>
+            </div>
+
+            <!-- FORMULARIO RÁPIDO PARA AGREGAR CIF -->
+            <form id="formAgregarCif" style="background-color: #f1f5f9; padding: 12px; border-radius: 6px;">
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2;">
+                        <label for="inputConceptoCif">Concepto del Gasto</label>
+                        <input type="text" id="inputConceptoCif" placeholder="Ej: Bolsas de empaque y etiquetas" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="inputMontoCif">Monto (Bs.)</label>
+                        <input type="number" id="inputMontoCif" min="0.01" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group" style="flex: 1; align-self: flex-end;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Agregar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: FICHA TÉCNICA Y HOJA DE COSTOS COMPLETA PARA IMPRIMIR -->
+    <div id="modalFichaOverlay" class="modal-overlay">
+        <div class="modal" id="modalFichaContenedor" style="max-width: 800px; max-height: 90vh; overflow-y: auto;">
+            <div class="no-print" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
+                <div>
+                    <h2 id="fichaTitulo" style="font-size: 20px;">📄 Hoja de Costos de Fabricación</h2>
+                    <p id="fichaSubtitulo" style="font-size: 13px; color: #64748b;"></p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button type="button" id="btnImprimirFicha" class="btn btn-secondary">🖨️ Imprimir Ficha</button>
+                    <button type="button" id="btnCerrarFicha" class="btn btn-secondary">✕ Cerrar</button>
+                </div>
+            </div>
+
+            <!-- Membrete solo para ficha (oculto en pantalla, visible al imprimir ficha) -->
+            <div class="print-membrete-ficha" id="membrete-ficha">
+                <div class="print-membrete-logo">
+                    <span style="font-size: 28px; line-height: 1;">📄</span>
+                    <div>
+                        <div class="print-empresa">SISTEMA DE GESTIÓN DE PRODUCCIÓN Y COSTOS</div>
+                        <div class="print-subtitulo">Talleres de Confección y Manufactura — Viacha, Bolivia</div>
+                    </div>
+                </div>
+                <div class="print-titulo-reporte">FICHA TÉCNICA INDIVIDUAL — HOJA DE COSTOS DE FABRICACIÓN</div>
+                <div class="print-fecha" id="printFechaFicha">Fecha de impresión: —</div>
+            </div>
+
+            <div id="fichaContenido" style="font-size: 13px;">
+                <!-- Cargado dinámicamente por JS -->
+            </div>
+
+            <!-- Firmas de la ficha (solo al imprimir ficha) -->
+            <div class="print-firmas-ficha" id="firmas-ficha">
+                <div class="print-firmas-grid">
+                    <div class="print-firma-item">
+                        <div class="print-firma-linea"></div>
+                        <div class="print-firma-nombre">Encargado de Costos</div>
+                        <div class="print-firma-cargo">Responsable Contable</div>
+                    </div>
+                    <div class="print-firma-item">
+                        <div class="print-firma-linea"></div>
+                        <div class="print-firma-nombre">Jefe de Producción</div>
+                        <div class="print-firma-cargo">Visto Bueno Producción</div>
+                    </div>
+                    <div class="print-firma-item">
+                        <div class="print-firma-linea"></div>
+                        <div class="print-firma-nombre">Gerente General</div>
+                        <div class="print-firma-cargo">Autorización y Firma</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/costos.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+<?php
+// config/database_local.php.example
+// Plantilla de configuración local de credenciales MySQL para Laragon / MySQL Server
+return [
+    'host'     => '127.0.0.1',
+    'port'     => 3306,
+    'dbname'   => 'bd_confecciones',  //(_demo)
+    'username' => 'root',
+    'password' => '' // Coloque aquí su contraseña de MySQL (en Laragon por defecto es vacía '')
+];

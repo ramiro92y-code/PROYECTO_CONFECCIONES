@@ -1,0 +1,362 @@
+/* LOGIN - SISTEMA DE PRODUCCIÓN Y COSTOS (CONFECCIONES/MANUFACTURA) */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    width: 100%;
+    margin: 0;
+    padding: 24px 16px;
+    background: radial-gradient(circle at 50% 15%, #1e293b 0%, #0f172a 65%, #080d16 100%);
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Fondo con efecto decorativo de costura/cuadrícula tenue */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        radial-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 16px;
+    pointer-events: none;
+}
+
+/* CONTENEDOR Y TARJETA PRINCIPAL (100% CENTRADO) */
+.login-wrapper {
+    width: 100%;
+    max-width: 440px;
+    margin: auto !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+    animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.login-card {
+    width: 100%;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 40px 36px 32px;
+    box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+/* ENCABEZADO DE MARCA */
+.login-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.brand-badge {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 2px solid #bfdbfe;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px -2px rgba(37, 99, 235, 0.18);
+    transition: transform 0.25s ease;
+}
+
+.brand-badge:hover {
+    transform: rotate(-6deg) scale(1.05);
+}
+
+.brand-icon {
+    font-size: 32px;
+    line-height: 1;
+}
+
+.brand-title {
+    font-size: 21px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: 0.8px;
+    margin-bottom: 5px;
+}
+
+.brand-subtitle {
+    font-size: 13.5px;
+    color: #64748b;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.academic-tag {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #3b82f6;
+    border: 1px solid #e2e8f0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 12px;
+    letter-spacing: 0.3px;
+}
+
+/* FORMULARIO Y CAMPOS DE ENTRADA */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    font-size: 15px;
+    pointer-events: none;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+
+.form-control {
+    width: 100%;
+    height: 46px;
+    padding: 0 16px 0 42px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #0f172a;
+    background-color: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #2563eb;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.form-control:focus + .input-icon {
+    opacity: 1;
+}
+
+/* Botón para ver/ocultar contraseña */
+.btn-toggle-pwd {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+    color: #64748b;
+    border-radius: 4px;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.btn-toggle-pwd:hover {
+    opacity: 0.75;
+    transform: scale(1.1);
+}
+
+/* Opciones de formulario */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: #64748b;
+    margin-top: -4px;
+}
+
+.remember-me {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.remember-me input {
+    accent-color: #2563eb;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+/* ALERTA DE ERROR */
+.error-alert {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+.error-alert strong {
+    font-weight: 700;
+}
+
+/* BOTÓN PRINCIPAL DE INGRESO */
+.btn-login {
+    width: 100%;
+    height: 48px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border: none;
+    border-radius: 11px;
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.45);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-top: 4px;
+}
+
+.btn-login:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    box-shadow: 0 12px 26px -4px rgba(37, 99, 235, 0.55);
+    transform: translateY(-1.5px);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.btn-arrow {
+    font-size: 17px;
+    transition: transform 0.2s ease;
+}
+
+.btn-login:hover .btn-arrow {
+    transform: translateX(4px);
+}
+
+/* PIE DE TARJETA */
+.login-footer {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #f1f5f9;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.security-badge {
+    font-size: 11.5px;
+    color: #059669;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.copyright {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+/* ANIMACIONES */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* RESPONSIVIDAD */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 22px 24px;
+        border-radius: 16px;
+    }
+
+    .brand-title {
+        font-size: 19px;
+    }
+
+    .brand-badge {
+        width: 56px;
+        height: 56px;
+    }
+
+    .brand-icon {
+        font-size: 28px;
+    }
+}

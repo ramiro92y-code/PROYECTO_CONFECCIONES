@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Prendas | Sistema de Gestión</title>
+    <link rel="stylesheet" href="../css/style.css?v=2.6">
+</head>
+<body>
+
+    <header class="topbar">
+        <div>
+            <h1>Catálogo de Prendas</h1>
+            <p>Gestión de Producción y Costos | Taller de Manufactura</p>
+        </div>
+        <div class="user-section">
+            <span id="usuarioActivo">Usuario</span>
+            <button id="btnCerrarSesion" class="btn btn-secondary">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h2>Prendas Confeccionadas</h2>
+                <p>Modelos, tallas, colores y precios sugeridos de venta.</p>
+            </div>
+            <a href="../index.html" class="btn btn-secondary">Volver al Panel</a>
+        </div>
+
+        <section class="toolbar">
+            <input type="search" id="buscarProducto" placeholder="Buscar por código, prenda, color o talla...">
+            <div style="display: flex; gap: 10px;">
+                <button type="button" onclick="window.print()" class="btn btn-secondary">🖨️ Imprimir Catálogo</button>
+                <button id="btnNuevo" class="btn btn-primary">+ Nueva Prenda</button>
+            </div>
+        </section>
+
+        <section class="table-container">
+            <table class="crud-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Código</th>
+                        <th>Nombre de Prenda</th>
+                        <th>Descripción</th>
+                        <th>Talla</th>
+                        <th>Color</th>
+                        <th>Precio Sugerido</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaBody"></tbody>
+            </table>
+            <p id="mensajeVacio" class="empty-message">No hay prendas registradas.</p>
+        </section>
+    </main>
+
+    <!-- MODAL -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal">
+            <h3 id="modalTitulo">Nueva Prenda</h3>
+            <form id="productoForm">
+                <input type="hidden" id="productoId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="codigo">Código</label>
+                        <input type="text" id="codigo" placeholder="Ej: PRD-01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nombre">Nombre de la Prenda</label>
+                        <input type="text" id="nombre" placeholder="Ej: Polera Polo Piqué" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción</label>
+                    <input type="text" id="descripcion" placeholder="Ej: Cuello camisero 100% algodón">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="talla">Talla</label>
+                        <select id="talla" required>
+                            <option value="">Seleccionar talla</option>
+                            <option value="XS">XS</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                            <option value="30">30</option>
+                            <option value="32">32</option>
+                            <option value="34">34</option>
+                            <option value="Estándar">Estándar</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="color">Color</label>
+                        <input type="text" id="color" placeholder="Ej: Blanco, Azul Índigo" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="precio">Precio Sugerido (Bs.)</label>
+                        <input type="number" id="precio" step="0.01" min="0" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="estado">Estado</label>
+                        <select id="estado" required>
+                            <option value="Activo">Activo</option>
+                            <option value="Inactivo">Inactivo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p id="formError" class="error-message"></p>
+
+                <div class="modal-buttons">
+                    <button type="button" id="btnCancelar" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Prenda</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/productos.js"></script>
+</body>
+</html>

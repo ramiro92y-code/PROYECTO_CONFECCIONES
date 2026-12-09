@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Principal | Sistema de Gestión de Producción y Costos</title>
+    <link rel="stylesheet" href="css/style.css?v=2.6">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <div>
+            <h1>🧵 Sistema de Gestión de Confección</h1>
+            <p>Control de Producción, Almacén y Costos | Taller de Manufactura</p>
+        </div>
+        <div class="user-section">
+            <span class="user-badge" id="usuarioActivo">Usuario: Administrador</span>
+            <span class="badge badge-activo" id="rolActivo">Rol: Administrador</span>
+            <button id="btnCerrarSesion" class="btn btn-secondary">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container">
+        
+        <section class="page-header">
+            <div>
+                <h2>Panel de Control y Resumen Ejecutivo</h2>
+                <p>Monitoreo en tiempo real del taller, inventarios y costos de fabricación.</p>
+            </div>
+            <div style="font-size: 13px; color: #64748b; text-align: right;">
+                <span>Estado: <strong style="color: #16a34a;">● Conectado a MySQL</strong></span>
+            </div>
+        </section>
+
+        <!-- KPI CARDS (MÉTRICAS EN VIVO) -->
+        <section class="kpi-grid">
+            
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #eff6ff; color: #2563eb;">📦</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Materias Primas</span>
+                    <h3 class="kpi-value" id="kpiMateriaPrima">...</h3>
+                    <span class="kpi-sub" id="kpiStockCritico">Comprobando stock...</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #fef3c7; color: #d97706;">⚡</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Órdenes en Taller</span>
+                    <h3 class="kpi-value" id="kpiOrdenes">...</h3>
+                    <span class="kpi-sub">Lotes en producción activa</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #f5f3ff; color: #7c3aed;">👕</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Catálogo de Prendas</span>
+                    <h3 class="kpi-value" id="kpiProductos">...</h3>
+                    <span class="kpi-sub">Modelos y tallas disponibles</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #ecfeff; color: #0891b2;">👥</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Personal Operario</span>
+                    <h3 class="kpi-value" id="kpiEmpleados">...</h3>
+                    <span class="kpi-sub">Cortadores y costureros</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECCIÓN DE GRÁFICOS ESTADÍSTICOS (BI) -->
+        <div class="section-title" style="margin-top: 35px;">
+            <h3>📊 Estadísticas del Taller en Tiempo Real</h3>
+            <p>Visualización gráfica del estado de producción, distribución de costos y valorización de inventario.</p>
+        </div>
+
+        <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px; margin-bottom: 35px;">
+
+            <!-- Gráfico 1: Estado de Órdenes de Producción (Barras) -->
+            <div style="background: white; border-radius: 10px; padding: 25px; border: 1px solid #e2e8f0; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <h4 style="font-size: 15px; color: #1e293b; margin-bottom: 5px;">⚡ Flujo de Producción</h4>
+                <p style="font-size: 12px; color: #64748b; margin-bottom: 18px;">Órdenes por etapa del proceso productivo</p>
+                <div style="position: relative; height: 260px;">
+                    <canvas id="chartOrdenes"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráfico 2: Distribución de Costos (Dona) -->
+            <div style="background: white; border-radius: 10px; padding: 25px; border: 1px solid #e2e8f0; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <h4 style="font-size: 15px; color: #1e293b; margin-bottom: 5px;">💰 Distribución de Costos</h4>
+                <p style="font-size: 12px; color: #64748b; margin-bottom: 18px;">Composición porcentual: MPD + MOD + CIF</p>
+                <div style="position: relative; height: 260px;">
+                    <canvas id="chartCostos"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráfico 3: Top 5 Insumos Valorizados (Barras horizontales) -->
+            <div style="background: white; border-radius: 10px; padding: 25px; border: 1px solid #e2e8f0; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <h4 style="font-size: 15px; color: #1e293b; margin-bottom: 5px;">📦 Top 5 Insumos en Almacén</h4>
+                <p style="font-size: 12px; color: #64748b; margin-bottom: 18px;">Valorización en Bs. (stock × precio unitario)</p>
+                <div style="position: relative; height: 260px;">
+                    <canvas id="chartInsumos"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECCIÓN DE MÓDULOS DEL SISTEMA -->
+        <div class="section-title">
+            <h3>Módulos del Sistema</h3>
+            <p>Acceda a los formularios de gestión y registro de operaciones.</p>
+        </div>
+
+        <section class="module-grid">
+
+            <!-- 1. Materia Prima y Kardex -->
+            <article class="module-card">
+                <div class="module-header">
+                    <div class="module-icon" style="background-color: #2563eb;">MP</div>
+                    <span class="badge badge-activo">Almacén & Kardex</span>
+                </div>
+                <h3>Materia Prima y Kardex</h3>
+                <p>Control de stock de telas, avíos textiles y registro de movimientos de entrada y salida.</p>
+                <div style="display: flex; gap: 8px;">
+                    <a href="pagina/materia-prima.html" class="btn btn-primary" style="flex: 1; text-align: center;">Insumos</a>
+                    <a href="pagina/kardex.html" class="btn btn-secondary" style="flex: 1; text-align: center; background-color: #059669; color: white; border: none;">📊 Kardex</a>
+                </div>
+            </article>
+
+            <!-- 2. Proveedores -->
+            <article class="module-card">
+                <div class="module-header">
+                    <div class="module-icon" style="background-color: #059669;">PR</div>
+                    <span class="badge badge-activo">Compras</span>
+                </div>
+                <h3>Proveedores</h3>
+                <p>Directorio de empresas proveedoras de materias primas con NIT, teléfonos y contactos.</p>
+                <a href="pagina/proveedores.html" class="btn btn-primary btn-full" style="background-color: #059669;">Gestionar Proveedores</a>
+            </article>
+
+            <!-- 3. Catálogo de Prendas -->
+            <article class="module-card">
+                <div class="module-header">
+                    <div class="module-icon" style="background-color: #7c3aed;">PT</div>
+                    <span class="badge badge-activo">Diseño</span>
+                </div>
+                <h3>Catálogo de Prendas</h3>
+                <p>Registro de modelos confeccionados (camisas, poleras, pantalones) con tallas, colores y precios.</p>
+                <a href="pagina/productos.html" class="btn btn-primary btn-full" style="background-color: #7c3aed;">Ver Catálogo</a>
+            </article>
+
+            <!-- 4. Órdenes de Producción -->
+            <article class="module-card">
+                <div class="module-header">
+                    <div class="module-icon" style="background-color: #d97706;">OP</div>
+                    <span class="badge badge-activo">Taller</span>
+                </div>
+                <h3>Producción</h3>
+                <p>Creación y seguimiento de lotes de confección a través de Corte, Costura, Acabados y Empaque.</p>
+                <a href="pagina/produccion.html" class="btn btn-primary btn-full" style="background-color: #d97706;">Órdenes de Trabajo</a>
+            </article>
+
+            <!-- 5. Mano de Obra -->
+            <article class="module-card">
+                <div class="module-header">
+                    <div class="module-icon" style="background-color: #0891b2;">MO</div>
+                    <span class="badge badge-activo">Operarios</span>
+                </div>
+                <h3>Mano de Obra</h3>
+                <p>Administración del personal del taller y control de tarifas por destajo o por hora trabajada.</p>
+                <a href="pagina/empleados.html" class="btn btn-primary btn-full" style="background-color: #0891b2;">Control de Personal</a>
+            </article>
+
+            <!-- 6. Costos de Producción -->
+            <article class="module-card">
+                <div class="module-header">
+                    <div class="module-icon" style="background-color: #dc2626;">CO</div>
+                    <span class="badge badge-activo">Finanzas</span>
+                </div>
+                <h3>Costos de Producción</h3>
+                <p>Consolidación contable (MPD + MOD + CIF), costo unitario automático y fijación de precios de venta.</p>
+                <a href="pagina/costos.html" class="btn btn-primary btn-full" style="background-color: #dc2626;">Liquidar Costos</a>
+            </article>
+
+            <!-- 7. Usuarios y Roles -->
+            <article class="module-card">
+                <div class="module-header">
+                    <div class="module-icon" style="background-color: #475569;">US</div>
+                    <span class="badge badge-activo">Seguridad</span>
+                </div>
+                <h3>Usuarios y Permisos</h3>
+                <p>Gestión de cuentas de colaboradores, asignación de roles de sistema y control de acceso seguro.</p>
+                <a href="pagina/usuarios.html" class="btn btn-primary btn-full" style="background-color: #475569;">Administrar Usuarios</a>
+            </article>
+
+        </section>
+
+        <!-- SECCIÓN: ACTIVIDAD RECIENTE DE PRODUCCIÓN -->
+        <section class="recent-orders-section" style="margin-top: 35px;">
+            <div class="page-header" style="margin-bottom: 15px;">
+                <div>
+                    <h3>Últimas Órdenes en Proceso</h3>
+                    <p>Monitoreo rápido de las órdenes ingresadas recientemente al taller.</p>
+                </div>
+                <a href="pagina/produccion.html" class="btn btn-secondary">Ver Todas las Órdenes</a>
+            </div>
+
+            <div class="table-container">
+                <table class="crud-table">
+                    <thead>
+                        <tr>
+                            <th>N° Orden</th>
+                            <th>Prenda y Talla</th>
+                            <th>Cantidad</th>
+                            <th>Fecha Inicio</th>
+                            <th>Estado de Fabricación</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaOrdenesRecientes">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 20px; color: #888;">Cargando actividad reciente...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="js/auth.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        protegerPagina();
+        const user = obtenerUsuarioActivo();
+        if (user) {
+            document.getElementById("usuarioActivo").textContent = "Usuario: " + user;
+        }
+        const rol = sessionStorage.getItem("rolActivo") || "Administrador";
+        document.getElementById("rolActivo").textContent = "Rol: " + rol;
+        document.getElementById("btnCerrarSesion").addEventListener("click", cerrarSesion);
+    </script>
+</body>
+</html>

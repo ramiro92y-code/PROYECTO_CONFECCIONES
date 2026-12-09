@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kardex de Inventario | Sistema de Gestión de Confección</title>
+    <link rel="stylesheet" href="../css/style.css?v=2.6">
+</head>
+<body>
+
+    <!-- TOPBAR PROFESIONAL (oculto al imprimir) -->
+    <header class="topbar no-print">
+        <div>
+            <h1>🧵 Kardex y Movimientos de Almacén</h1>
+            <p>Control Trazable de Entradas, Salidas y Valuación de Insumos Textiles</p>
+        </div>
+        <div class="user-section">
+            <span class="user-badge" id="usuarioActivo">Usuario: Administrador</span>
+            <span class="badge badge-activo" id="rolActivo">Rol: Administrador</span>
+            <button id="btnCerrarSesion" class="btn btn-secondary">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <!--
+         MEMBRETE DE IMPRESIÓN — Solo visible al usar Ctrl+P
+     -->
+    <div class="print-membrete" id="membrete-kardex">
+        <div class="print-membrete-logo">
+            <span style="font-size: 32px; line-height: 1;">🧵</span>
+            <div>
+                <div class="print-empresa">SISTEMA DE GESTIÓN DE PRODUCCIÓN Y COSTOS</div>
+                <div class="print-subtitulo">Talleres de Confección y Manufactura — Viacha, Bolivia</div>
+            </div>
+        </div>
+        <div class="print-titulo-reporte">REPORTE DE KARDEX DE INVENTARIO VALORIZADO</div>
+        <div class="print-fecha" id="printFechaKardex">Fecha de impresión: —</div>
+        <div class="print-filtros-info" id="printFiltrosInfo"></div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="container">
+
+        <!-- NAVEGACIÓN Y ACCESOS RÁPIDOS (oculto al imprimir) -->
+        <nav class="no-print" style="margin-bottom: 20px; font-size: 14px;">
+            <a href="../index.html" style="color: #2563eb; text-decoration: none; font-weight: bold;">← Panel Principal</a>
+            <span style="color: #94a3b8; margin: 0 8px;">/</span>
+            <a href="materia-prima.html" style="color: #2563eb; text-decoration: none;">Materia Prima</a>
+            <span style="color: #94a3b8; margin: 0 8px;">/</span>
+            <span style="color: #64748b; font-weight: bold;">Kardex de Inventario</span>
+        </nav>
+
+        <!-- ENCABEZADO DE PÁGINA (oculto al imprimir) -->
+        <section class="page-header no-print">
+            <div>
+                <h2>Libro de Kardex Físico y Valorado</h2>
+                <p>Auditoría de compras, despachos a taller de confección y balance de existencias.</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button id="btnImprimirKardex" class="btn btn-secondary">🖨️ Imprimir Kardex</button>
+                <button id="btnExportarCsv" class="btn btn-secondary">📥 Exportar a CSV</button>
+                <button id="btnNuevoMovimiento" class="btn btn-primary">➕ Registrar Movimiento</button>
+            </div>
+        </section>
+
+        <!-- TARJETAS DE MÉTRICAS KPI (ocultas al imprimir) -->
+        <section class="kpi-grid no-print" style="margin-bottom: 25px;">
+            
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #eff6ff; color: #2563eb;">📋</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Movimientos Totales</span>
+                    <h3 class="kpi-value" id="kpiTotalMovimientos">0</h3>
+                    <span class="kpi-sub">Transacciones registradas</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #ecfdf5; color: #059669;">💰</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Valor en Almacén</span>
+                    <h3 class="kpi-value" id="kpiValorInventario">0.00 Bs.</h3>
+                    <span class="kpi-sub">Existencias valorizadas</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #f0fdf4; color: #16a34a;">📥</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Entradas Acumuladas</span>
+                    <h3 class="kpi-value" id="kpiTotalEntradas">0.00 Bs.</h3>
+                    <span class="kpi-sub">Compras y aperturas</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #fff1f2; color: #e11d48;">📤</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Salidas a Producción</span>
+                    <h3 class="kpi-value" id="kpiTotalSalidas">0.00</h3>
+                    <span class="kpi-sub">Unidades enviadas a taller</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TOOLBAR DE FILTROS Y BÚSQUEDA (oculto al imprimir) -->
+        <section class="toolbar no-print" style="align-items: center; flex-wrap: wrap;">
+            <div style="display: flex; gap: 12px; flex: 1; flex-wrap: wrap;">
+                <input type="text" id="buscador" placeholder="Buscar por código, insumo o motivo..." style="min-width: 260px;">
+                
+                <select id="filtroMateriaPrima" style="padding: 10px; border: 1px solid #ccc; border-radius: 5px; min-width: 220px;">
+                    <option value="">Todas las materias primas</option>
+                </select>
+
+                <select id="filtroTipoMovimiento" style="padding: 10px; border: 1px solid #ccc; border-radius: 5px; min-width: 180px;">
+                    <option value="todos">Todos los tipos</option>
+                    <option value="entrada_compra">Entrada por Compra</option>
+                    <option value="salida_produccion">Salida a Producción</option>
+                    <option value="ajuste_positivo">Ajuste Positivo (+)</option>
+                    <option value="ajuste_negativo">Ajuste Negativo (-)</option>
+                    <option value="devolucion">Devolución</option>
+                </select>
+
+                <button id="btnLimpiarFiltros" class="btn btn-secondary" style="padding: 8px 14px;">Limpiar</button>
+            </div>
+            <div>
+                <span id="contadorRegistros" style="font-size: 13px; color: #64748b; font-weight: bold;">Cargando...</span>
+            </div>
+        </section>
+
+        <!-- TABLA PRINCIPAL DE KARDEX -->
+        <section class="table-container">
+            <table class="data-table" id="tablaKardex">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">#</th>
+                        <th>Fecha y Hora</th>
+                        <th>Código</th>
+                        <th>Materia Prima / Insumo</th>
+                        <th>Tipo Movimiento</th>
+                        <th style="text-align: right;">Cantidad</th>
+                        <th>Unidad</th>
+                        <th style="text-align: right;">Costo Unit.</th>
+                        <th style="text-align: right;">Subtotal (Bs.)</th>
+                        <th>Motivo / Referencia</th>
+                        <th>Responsable</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaKardexBody"></tbody>
+            </table>
+            <p id="mensajeVacioKardex" class="empty-message" style="display: none; padding: 30px; text-align: center; color: #64748b;">
+                No se encontraron movimientos registrados en el Kardex.
+            </p>
+        </section>
+
+        <!-- FIRMAS (solo visible al imprimir, dentro de main para que siga a la tabla) -->
+        <div class="print-firmas" id="firmas-kardex">
+            <div class="print-firmas-grid">
+                <div class="print-firma-item">
+                    <div class="print-firma-linea"></div>
+                    <div class="print-firma-nombre">Encargado de Almacén</div>
+                    <div class="print-firma-cargo">Responsable del Inventario</div>
+                </div>
+                <div class="print-firma-item">
+                    <div class="print-firma-linea"></div>
+                    <div class="print-firma-nombre">Administrador del Taller</div>
+                    <div class="print-firma-cargo">Visto Bueno Gerencia</div>
+                </div>
+                <div class="print-firma-item">
+                    <div class="print-firma-linea"></div>
+                    <div class="print-firma-nombre">Auditor Interno</div>
+                    <div class="print-firma-cargo">Control y Verificación</div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL PARA REGISTRAR NUEVO MOVIMIENTO -->
+    <div id="modalOverlayKardex" class="modal-overlay">
+        <div class="modal" style="max-width: 580px;">
+            <h3 id="modalTituloKardex">➕ Registrar Movimiento en Kardex</h3>
+            <p style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
+                La operación actualizará automáticamente el stock en el inventario mediante disparadores de base de datos.
+            </p>
+
+            <form id="formKardex">
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="modalMateriaPrima">Materia Prima / Insumo *</label>
+                    <select id="modalMateriaPrima" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                        <option value="">Seleccione un insumo...</option>
+                    </select>
+                    <small id="stockInfoPreview" style="display: block; margin-top: 4px; color: #2563eb; font-weight: bold;"></small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalTipoMovimiento">Tipo de Movimiento *</label>
+                        <select id="modalTipoMovimiento" required>
+                            <option value="entrada_compra">Entrada por Compra (Suma Stock)</option>
+                            <option value="salida_produccion">Salida a Taller de Confección (Resta Stock)</option>
+                            <option value="ajuste_positivo">Ajuste Positivo de Inventario (Suma Stock)</option>
+                            <option value="ajuste_negativo">Ajuste Negativo por Merma/Daño (Resta Stock)</option>
+                            <option value="devolucion">Devolución a Almacén (Suma Stock)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modalCantidad">Cantidad a Mover *</label>
+                        <input type="number" id="modalCantidad" min="0.01" step="0.01" placeholder="0.00" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalCostoUnitario">Costo Unitario (Bs.)</label>
+                        <input type="number" id="modalCostoUnitario" min="0" step="0.01" placeholder="0.00" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modalSubtotalPreview">Subtotal Estimado (Bs.)</label>
+                        <input type="text" id="modalSubtotalPreview" value="0.00 Bs." readonly style="background-color: #f8fafc; font-weight: bold; color: #059669;">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="modalMotivo">Motivo / N° de Guía o Factura *</label>
+                    <input type="text" id="modalMotivo" placeholder="Ej: Compra según Factura #8492 / Despacho a OP-2026-001" maxlength="200" required>
+                </div>
+
+                <p id="formKardexError" class="error-message" style="display: none; margin-bottom: 15px; color: #dc2626; font-size: 13px; font-weight: bold;"></p>
+
+                <div class="modal-buttons">
+                    <button type="button" id="btnCancelarKardex" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" id="btnGuardarKardex" class="btn btn-primary">Registrar en Kardex</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/kardex.js"></script>
+
+</body>
+</html>

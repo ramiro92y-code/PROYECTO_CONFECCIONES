@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proveedores | Sistema de Gestión</title>
+    <link rel="stylesheet" href="../css/style.css?v=2.6">
+</head>
+<body>
+
+    <header class="topbar">
+        <div>
+            <h1>Proveedores de Insumos</h1>
+            <p>Gestión de Producción y Costos | Taller de Manufactura</p>
+        </div>
+        <div class="user-section">
+            <span id="usuarioActivo">Usuario</span>
+            <button id="btnCerrarSesion" class="btn btn-secondary">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h2>Directorio de Proveedores</h2>
+                <p>Empresas proveedoras de telas, avíos e insumos textiles.</p>
+            </div>
+            <a href="../index.html" class="btn btn-secondary">Volver al Panel</a>
+        </div>
+
+        <section class="toolbar">
+            <input type="search" id="buscarProveedor" placeholder="Buscar por razón social o NIT/CI...">
+            <div style="display: flex; gap: 10px;">
+                <button type="button" onclick="window.print()" class="btn btn-secondary">🖨️ Imprimir Lista</button>
+                <button id="btnNuevo" class="btn btn-primary">+ Nuevo Proveedor</button>
+            </div>
+        </section>
+
+        <section class="table-container">
+            <table class="crud-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Razón Social</th>
+                        <th>NIT / CI</th>
+                        <th>Teléfono</th>
+                        <th>Email</th>
+                        <th>Dirección</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaBody"></tbody>
+            </table>
+            <p id="mensajeVacio" class="empty-message">No hay proveedores registrados.</p>
+        </section>
+    </main>
+
+    <!-- MODAL -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal">
+            <h3 id="modalTitulo">Nuevo Proveedor</h3>
+            <form id="proveedorForm">
+                <input type="hidden" id="proveedorId">
+
+                <div class="form-group">
+                    <label for="razon_social">Razón Social / Empresa</label>
+                    <input type="text" id="razon_social" placeholder="Ej: Textiles Andinos S.R.L." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nit_ci">NIT / CI</label>
+                    <input type="text" id="nit_ci" placeholder="Ej: 1029384756" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telefono">Teléfono / Celular</label>
+                        <input type="text" id="telefono" placeholder="Ej: 71234567">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" placeholder="contacto@empresa.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="direccion">Dirección</label>
+                    <input type="text" id="direccion" placeholder="Ej: Av. Buenos Aires #1200">
+                </div>
+
+                <div class="form-group">
+                    <label for="estado">Estado</label>
+                    <select id="estado" required>
+                        <option value="Activo">Activo</option>
+                        <option value="Inactivo">Inactivo</option>
+                    </select>
+                </div>
+
+                <p id="formError" class="error-message"></p>
+
+                <div class="modal-buttons">
+                    <button type="button" id="btnCancelar" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/proveedores.js"></script>
+</body>
+</html>

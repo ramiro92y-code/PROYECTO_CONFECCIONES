@@ -1,0 +1,1182 @@
+
+   CONFIGURACIÓN GENERAL
+
+* {
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+body {
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background-color: #f4f6f8;
+
+    color: #222;
+
+}
+
+button,
+input,
+select {
+
+    font-family: inherit;
+
+}
+
+
+/* TOPBAR */
+
+.topbar {
+
+    background-color: #1e293b;
+
+    color: white;
+
+    min-height: 70px;
+
+    padding: 12px 30px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+.topbar h1 {
+
+    font-size: 20px;
+
+    margin-bottom: 3px;
+
+}
+
+.topbar p {
+
+    font-size: 13px;
+
+    color: #cbd5e1;
+
+}
+
+.user-section {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    font-size: 14px;
+
+}
+
+
+/* CONTENEDOR */
+
+.container {
+
+    max-width: 1400px;
+
+    margin: 30px auto;
+
+    padding: 0 25px;
+
+}
+
+
+/* ENCABEZADO DE PÁGINA */
+
+.page-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+
+}
+
+.page-header h2 {
+
+    margin-bottom: 5px;
+
+}
+
+.page-header p {
+
+    color: #666;
+
+    font-size: 14px;
+
+}
+
+
+/* BOTONES */
+
+.btn {
+
+    display: inline-block;
+
+    padding: 9px 15px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    text-decoration: none;
+
+}
+
+.btn-primary {
+
+    background-color: #2563eb;
+
+    color: white;
+
+}
+
+.btn-primary:hover {
+
+    background-color: #1d4ed8;
+
+}
+
+.btn-secondary {
+
+    background-color: #e2e8f0;
+
+    color: #1e293b;
+
+}
+
+.btn-secondary:hover {
+
+    background-color: #cbd5e1;
+
+}
+
+.btn-danger {
+
+    background-color: #dc2626;
+
+    color: white;
+
+}
+
+.btn-danger:hover {
+
+    background-color: #b91c1c;
+
+}
+
+.btn-edit {
+
+    background-color: #f59e0b;
+
+    color: white;
+
+}
+
+.btn-edit:hover {
+
+    background-color: #d97706;
+
+}
+
+.btn:disabled {
+
+    cursor: not-allowed;
+
+    opacity: 0.6;
+
+}
+
+
+/* PANEL DE MÓDULOS */
+
+.module-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(260px, 1fr)
+        );
+
+    gap: 20px;
+
+}
+
+.module-card {
+
+    background-color: white;
+
+    border-radius: 8px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 2px 8px
+        rgba(0, 0, 0, 0.08);
+
+}
+
+.module-card h3 {
+
+    margin: 15px 0 8px;
+
+}
+
+.module-card p {
+
+    color: #666;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    margin-bottom: 20px;
+
+}
+
+.module-icon {
+
+    width: 45px;
+
+    height: 45px;
+
+    background-color: #2563eb;
+
+    color: white;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-weight: bold;
+
+}
+
+.module-disabled {
+
+    opacity: 0.65;
+
+}
+
+
+/* TOOLBAR */
+
+.toolbar {
+
+    background-color: white;
+
+    padding: 15px;
+
+    margin-bottom: 20px;
+
+    border-radius: 7px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+}
+
+.toolbar input {
+
+    width: 350px;
+
+    padding: 10px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 5px;
+
+}
+
+.toolbar input:focus {
+
+    outline: none;
+
+    border-color: #2563eb;
+
+}
+
+
+/* TABLAS Y CUADRÍCULAS DE DATOS (CON BORDES Y LÍNEAS VISIBLES) */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+}
+
+/* Aplicar estilo a tablas principales y tablas secundarias (Kardex, Modales) */
+.crud-table,
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+    font-size: 13px;
+    background-color: #ffffff;
+}
+
+.modal .data-table {
+    min-width: 100%;
+}
+
+/* Encabezados con líneas marcadas y contraste */
+.crud-table th,
+.data-table th {
+    background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%);
+    color: #1e293b;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 2px solid #94a3b8;
+    border-right: 1px solid #cbd5e1;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.crud-table th:last-child,
+.data-table th:last-child {
+    border-right: none;
+}
+
+/* Celdas con líneas divisorias verticales y horizontales claras */
+.crud-table td,
+.data-table td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid #cbd5e1;
+    border-right: 1px solid #e2e8f0;
+    color: #334155;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.crud-table td:last-child,
+.data-table td:last-child {
+    border-right: none;
+}
+
+/* Filas alternadas (Zebra striping) para lectura fácil */
+.crud-table tbody tr:nth-child(even),
+.data-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.crud-table tbody tr:nth-child(odd),
+.data-table tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+/* Efecto hover suave al pasar el cursor */
+.crud-table tbody tr:hover,
+.data-table tbody tr:hover {
+    background-color: #eff6ff;
+}
+
+/* Columna de ID destacada con borde divisor más grueso */
+.crud-table th:first-child,
+.data-table th:first-child {
+    width: 55px;
+    text-align: center;
+    border-right: 2px solid #cbd5e1;
+}
+
+.crud-table td:first-child,
+.data-table td:first-child {
+    text-align: center;
+    font-weight: 700;
+    color: #475569;
+    background-color: rgba(241, 245, 249, 0.5);
+    border-right: 2px solid #cbd5e1;
+}
+
+/* Códigos de insumos, prendas y órdenes con recuadro delimitado */
+.crud-table code,
+.data-table code {
+    display: inline-block;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Consolas', 'Courier New', monospace;
+}
+
+/* Alineaciones para costos, subtotales y cantidades */
+.crud-table th[style*="text-align: right"],
+.data-table th[style*="text-align: right"],
+.crud-table td[style*="text-align: right"],
+.data-table td[style*="text-align: right"] {
+    text-align: right !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.crud-table th[style*="text-align: center"],
+.data-table th[style*="text-align: center"],
+.crud-table td[style*="text-align: center"],
+.data-table td[style*="text-align: center"] {
+    text-align: center !important;
+}
+
+/* Contenedor de botones de acción */
+.actions-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: flex-start;
+}
+
+
+/* STOCK BAJO */
+
+.stock-bajo {
+
+    color: #dc2626;
+
+    font-weight: bold;
+
+}
+
+
+/* MENSAJE VACÍO */
+
+.empty-message {
+
+    text-align: center;
+
+    padding: 25px;
+
+    color: #777;
+
+}
+
+
+/* MODAL */
+
+.modal-overlay {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background-color:
+        rgba(0, 0, 0, 0.5);
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
+}
+
+.modal-overlay.active {
+
+    display: flex;
+
+}
+
+.modal {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background-color: white;
+
+    border-radius: 8px;
+
+    padding: 25px;
+
+}
+
+.modal h3 {
+
+    margin-bottom: 20px;
+
+}
+
+
+/* FORMULARIOS */
+
+.form-group {
+
+    margin-bottom: 15px;
+
+}
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+}
+
+.form-group input,
+.form-group select {
+
+    width: 100%;
+
+    padding: 9px;
+
+    border:
+        1px solid #cbd5e1;
+
+    border-radius: 5px;
+
+}
+
+.form-group input:focus,
+.form-group select:focus {
+
+    outline: none;
+
+    border-color: #2563eb;
+
+}
+
+.form-row {
+
+    display: flex;
+
+    gap: 12px;
+
+}
+
+.form-row .form-group {
+
+    flex: 1;
+
+}
+
+
+/* ERROR */
+
+.error-message {
+
+    min-height: 18px;
+
+    color: #dc2626;
+
+    font-size: 13px;
+
+}
+
+
+/* BOTONES MODAL */
+
+.modal-buttons {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .topbar {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+    }
+
+    .user-section {
+
+        width: 100%;
+
+        justify-content: space-between;
+
+    }
+
+    .page-header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+    }
+
+    .toolbar {
+
+        flex-direction: column;
+
+    }
+
+    .toolbar input {
+
+        width: 100%;
+
+    }
+
+    .form-row {
+
+        flex-direction: column;
+
+        gap: 0;
+
+    }
+
+}
+
+/* BADGES Y ESTADOS */
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+.badge-activo {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.badge-inactivo {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.badge-estado-pendiente {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.badge-estado-en_corte {
+    background-color: #e0e7ff;
+    color: #4338ca;
+}
+
+.badge-estado-en_costura {
+    background-color: #fae8ff;
+    color: #86198f;
+}
+
+.badge-estado-en_acabados {
+    background-color: #ffedd5;
+    color: #c2410c;
+}
+
+.badge-estado-terminado {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.badge-estado-cancelado {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Badges específicos para Kardex */
+.badge-kardex-entrada {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+}
+
+.badge-kardex-salida {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+.badge-kardex-ajuste {
+    background-color: #e0e7ff;
+    color: #4338ca;
+    border: 1px solid #a5b4fc;
+}
+
+.badge-kardex-devolucion {
+    background-color: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+/* KPI CARDS / DASHBOARD EJECUTIVO */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.kpi-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.kpi-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.kpi-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.kpi-title {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.kpi-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 4px 0 2px;
+}
+
+.kpi-sub {
+    font-size: 12px;
+    color: #10b981;
+    font-weight: 500;
+}
+
+.kpi-sub.alerta-critica {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+.section-title {
+    margin-bottom: 20px;
+}
+
+.section-title h3 {
+    font-size: 18px;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.section-title p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.module-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.btn-full {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.user-badge {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #f8fafc;
+}
+
+/* ESTILOS DE IMPRESIÓN (REPORTES OFICIALES) */
+
+/* En pantalla, todos los bloques de membrete y firmas están estrictamente ocultos */
+.print-membrete,
+.print-firmas,
+.print-membrete-ficha,
+.print-firmas-ficha {
+    display: none !important;
+}
+
+@media print {
+    /* Configuración de página horizontal y márgenes limpios para Chrome / Edge / Firefox */
+    @page {
+        size: landscape;
+        margin: 10mm 12mm;
+    }
+
+    body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Ocultar elementos interactivos generales */
+    .no-print,
+    .topbar,
+    .main-navbar,
+    nav,
+    .page-header,
+    .toolbar,
+    .kpi-grid,
+    .user-section,
+    .btn,
+    .actions-cell,
+    #modalOverlay,
+    #modalCifOverlay,
+    #modalOverlayKardex {
+        display: none !important;
+    }
+
+    /* CASO 1: IMPRESIÓN NORMAL (LISTADO KARDEX Y LISTADO COSTOS) */
+    body:not(.modo-imprimir-ficha) .print-membrete,
+    body:not(.modo-imprimir-ficha) .print-firmas {
+        display: block !important;
+    }
+
+    body:not(.modo-imprimir-ficha) .print-membrete-ficha,
+    body:not(.modo-imprimir-ficha) .print-firmas-ficha,
+    body:not(.modo-imprimir-ficha) #modalFichaOverlay {
+        display: none !important;
+    }
+
+    body:not(.modo-imprimir-ficha) .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Membrete corporativo superior */
+    .print-membrete {
+        text-align: center;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+    }
+
+    .print-membrete-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 4px;
+    }
+
+    .print-empresa {
+        font-size: 15px;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+    }
+
+    .print-subtitulo {
+        font-size: 10.5px;
+        color: #475569;
+        margin-top: 1px;
+    }
+
+    .print-titulo-reporte {
+        font-size: 13px;
+        font-weight: 800;
+        color: #1e3a8a;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 4px 0;
+        border-top: 1px dashed #cbd5e1;
+        margin-top: 6px;
+    }
+
+    .print-fecha {
+        font-size: 9.5px;
+        color: #64748b;
+        text-align: right;
+        margin-top: 2px;
+    }
+
+    .print-filtros-info {
+        font-size: 9.5px;
+        color: #0369a1;
+        font-style: italic;
+        text-align: left;
+        margin-top: 2px;
+    }
+
+    /* Tabla de datos para impresión */
+    .table-container {
+        box-shadow: none !important;
+        border: 1px solid #64748b !important;
+        border-radius: 0 !important;
+        margin: 0 0 10px 0 !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+
+    .crud-table,
+    .data-table {
+        width: 100% !important;
+        min-width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 10px !important;
+    }
+
+    .crud-table th,
+    .data-table th {
+        background-color: #0f172a !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        border: 1px solid #334155 !important;
+        padding: 5px 6px !important;
+        font-size: 9.5px !important;
+        text-transform: uppercase !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .crud-table td,
+    .data-table td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 4px 6px !important;
+        color: #000000 !important;
+        font-size: 9.5px !important;
+        background: transparent !important;
+    }
+
+    .crud-table tbody tr:nth-child(even),
+    .data-table tbody tr:nth-child(even) {
+        background-color: #f8fafc !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    tr {
+        page-break-inside: avoid !important;
+    }
+
+    /* Firmas institucionales (3 columnas) */
+    .print-firmas {
+        margin-top: 35px;
+        page-break-inside: avoid !important;
+    }
+
+    .print-firmas-grid {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: flex-end !important;
+        gap: 30px !important;
+        width: 100% !important;
+    }
+
+    .print-firma-item {
+        flex: 1 !important;
+        text-align: center !important;
+        page-break-inside: avoid !important;
+    }
+
+    .print-firma-linea {
+        border-top: 1.5px solid #0f172a !important;
+        width: 80% !important;
+        margin: 0 auto 6px auto !important;
+        height: 1px !important;
+    }
+
+    .print-firma-nombre {
+        font-weight: 700 !important;
+        font-size: 10.5px !important;
+        color: #0f172a !important;
+        margin-bottom: 2px !important;
+    }
+
+    .print-firma-cargo {
+        font-size: 9.5px !important;
+        color: #475569 !important;
+        font-style: italic !important;
+    }
+
+    /* CASO 2: IMPRESIÓN EXCLUSIVA DE FICHA TÉCNICA INDIVIDUAL */
+    body.modo-imprimir-ficha main.container,
+    body.modo-imprimir-ficha .print-membrete,
+    body.modo-imprimir-ficha .print-firmas {
+        display: none !important;
+    }
+
+    body.modo-imprimir-ficha #modalFichaOverlay {
+        display: block !important;
+        position: static !important;
+        background: transparent !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+    }
+
+    body.modo-imprimir-ficha #modalFichaContenedor {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: transparent !important;
+    }
+
+    body.modo-imprimir-ficha .print-membrete-ficha,
+    body.modo-imprimir-ficha .print-firmas-ficha {
+        display: block !important;
+    }
+
+    .print-membrete-ficha {
+        text-align: center;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 6px;
+        margin-bottom: 12px;
+    }
+
+    .print-firmas-ficha {
+        margin-top: 30px;
+        page-break-inside: avoid !important;
+    }
+}
+
+/* NAVEGACIÓN COMPARTIDA UNIFICADA */
+.main-navbar {
+    background-color: #0f172a;
+    border-bottom: 1px solid #334155;
+    padding: 0 25px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 14px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s ease;
+}
+
+.nav-item:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.nav-item.active {
+    color: #38bdf8;
+    border-bottom-color: #38bdf8;
+    background-color: rgba(56, 189, 248, 0.08);
+    font-weight: bold;
+}
+
+
+
+
+
+
+
+
+
+
+

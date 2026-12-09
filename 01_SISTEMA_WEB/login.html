@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Iniciar Sesión | Sistema de Gestión de Confección</title>
+    <link rel="stylesheet" href="css/login.css?v=2.2">
+</head>
+<body>
+
+    <main class="login-wrapper">
+
+        <!-- tarjeta principal de acceso -->
+        <div class="login-card">
+            
+            <!-- encabezado de marca-->
+            <header class="login-header">
+                <div class="brand-badge">
+                    <span class="brand-icon">🧵</span>
+                </div>
+                <h1 class="brand-title">TALLER DE CONFECCIONES</h1>
+                <p class="brand-subtitle">Sistema de Gestión de Producción y Costos</p>
+                <div class="academic-tag">Ingeniería de Sistemas • UPEA</div>
+            </header>
+
+            <!-- formulario de acceso -->
+            <form id="loginForm" class="login-form" novalidate>
+
+                <div class="form-group">
+                    <label for="usuario" class="form-label">Usuario</label>
+                    <div class="input-container">
+                        <span class="input-icon">👤</span>
+                        <input
+                            type="text"
+                            id="usuario"
+                            name="usuario"
+                            class="form-control"
+                            placeholder="Ingrese su usuario"
+                            autocomplete="username"
+                            required
+                            autofocus
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-row">
+                        <label for="password" class="form-label">Contraseña</label>
+                    </div>
+                    <div class="input-container">
+                        <span class="input-icon">🔒</span>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Contraseña de acceso"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button type="button" id="btnTogglePassword" class="btn-toggle-pwd" title="Mostrar/Ocultar contraseña" tabindex="-1">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="chkRemember">
+                        <span>Recordar usuario</span>
+                    </label>
+                </div>
+
+                <!-- Mensaje de error dinamico -->
+                <div id="loginError" class="error-alert" style="display: none;"></div>
+
+                <!-- BOTÓN PRINCIPAL -->
+                <button type="submit" id="btnSubmit" class="btn-login">
+                    <span class="btn-text">Ingresar al Sistema</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+
+            </form>
+
+            <!-- PIE DE TARJETA -->
+            <footer class="login-footer">
+                <div class="security-badge">
+                    <span>🛡️ Autenticación Segura Bcrypt • MySQL 8.0</span>
+                </div>
+                <small class="copyright">© 2026 Taller de Confecciones y Manufactura. Todos los derechos reservados.</small>
+            </footer>
+
+        </div>
+
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="js/auth.js?v=3.1"></script>
+    <script>
+        // Toggle para mostrar o ocultar contraseña
+        const btnToggle = document.getElementById("btnTogglePassword");
+        const pwdInput = document.getElementById("password");
+        if (btnToggle && pwdInput) {
+            btnToggle.addEventListener("click", () => {
+                const esPassword = pwdInput.type === "password";
+                pwdInput.type = esPassword ? "text" : "password";
+                btnToggle.textContent = esPassword ? "🙈" : "👁️";
+            });
+        }
+
+        // Mostrar error
+        const errEl = document.getElementById("loginError");
+        if (errEl) {
+            const observer = new MutationObserver(() => {
+                if (errEl.textContent.trim() !== "") {
+                    errEl.style.display = "block";
+                } else {
+                    errEl.style.display = "none";
+                }
+            });
+            observer.observe(errEl, { childList: true, subtree: true, characterData: true });
+        }
+    </script>
+
+</body>
+</html>

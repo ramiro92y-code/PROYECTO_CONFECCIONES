@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios y Roles | Sistema de Gestión</title>
+    <link rel="stylesheet" href="../css/style.css?v=2.6">
+</head>
+<body>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <div>
+            <h1>👥 Control de Usuarios y Roles</h1>
+            <p>Seguridad, Permisos y Accesos al Sistema de Gestión de Confección</p>
+        </div>
+        <div class="user-section">
+            <span class="user-badge" id="usuarioActivo">Usuario: Administrador</span>
+            <span class="badge badge-activo" id="rolActivo">Rol: Administrador</span>
+            <button id="btnCerrarSesion" class="btn btn-secondary">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="container">
+
+        <!-- NAVEGACIÓN -->
+        <nav style="margin-bottom: 20px; font-size: 14px;">
+            <a href="../index.html" style="color: #2563eb; text-decoration: none; font-weight: bold;">← Panel Principal</a>
+            <span style="color: #94a3b8; margin: 0 8px;">/</span>
+            <span style="color: #64748b; font-weight: bold;">Usuarios y Permisos</span>
+        </nav>
+
+        <div class="page-header">
+            <div>
+                <h2>Administración de Cuentas y Accesos</h2>
+                <p>Gestión de usuarios autorizados, contraseñas seguras (Bcrypt) y asignación de roles.</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button onclick="window.print()" class="btn btn-secondary">🖨️ Imprimir Listado</button>
+                <button id="btnNuevoUsuario" class="btn btn-primary">+ Nuevo Usuario</button>
+            </div>
+        </div>
+
+        <!-- KPI CARDS -->
+        <section class="kpi-grid" style="margin-bottom: 25px;">
+            
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #eff6ff; color: #2563eb;">👤</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Usuarios Totales</span>
+                    <h3 class="kpi-value" id="kpiTotalUsuarios">0</h3>
+                    <span class="kpi-sub">Cuentas registradas</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #fef2f2; color: #dc2626;">🛡️</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Administradores</span>
+                    <h3 class="kpi-value" id="kpiAdmins">0</h3>
+                    <span class="kpi-sub">Control total del taller</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #fefce8; color: #ca8a04;">⚡</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Supervisores</span>
+                    <h3 class="kpi-value" id="kpiSupervisores">0</h3>
+                    <span class="kpi-sub">Producción y taller</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background-color: #ecfdf5; color: #059669;">📦</div>
+                <div class="kpi-content">
+                    <span class="kpi-title">Almacén y Costos</span>
+                    <h3 class="kpi-value" id="kpiAlmaceneros">0</h3>
+                    <span class="kpi-sub">Operadores de Kardex</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TOOLBAR -->
+        <section class="toolbar">
+            <input type="search" id="buscarUsuario" placeholder="Buscar por nombre, usuario/correo o rol...">
+            <span id="contadorUsuarios" style="font-size: 13px; color: #64748b; font-weight: bold; align-self: center;">Cargando...</span>
+        </section>
+
+        <!-- TABLA DE USUARIOS -->
+        <section class="table-container">
+            <table class="crud-table">
+                <thead>
+                    <tr>
+                        <th style="width: 40px;">ID</th>
+                        <th>Nombre Completo</th>
+                        <th>Usuario / Correo (Login)</th>
+                        <th>Rol Asignado</th>
+                        <th>Estado</th>
+                        <th>Fecha de Registro</th>
+                        <th style="text-align: center;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaUsuariosBody"></tbody>
+            </table>
+            <p id="mensajeVacioUsuarios" class="empty-message">No se encontraron usuarios registrados.</p>
+        </section>
+
+    </main>
+
+    <!-- MODAL NUEVO / EDITAR USUARIO -->
+    <div id="modalOverlayUsuario" class="modal-overlay">
+        <div class="modal" style="max-width: 520px;">
+            <h3 id="modalTituloUsuario">➕ Nuevo Usuario del Sistema</h3>
+            <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">
+                Ingrese los datos personales y credenciales de acceso para el colaborador del taller.
+            </p>
+
+            <form id="usuarioForm">
+                <input type="hidden" id="usuarioId">
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="nombre_completo">Nombre Completo *</label>
+                    <input type="text" id="nombre_completo" placeholder="Ej: Ramiro Mamani Condori" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="email">Usuario / Correo Electrónico *</label>
+                    <input type="text" id="email" placeholder="Ej: 10945168 o correo@taller.com" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rol_id">Rol en el Sistema *</label>
+                        <select id="rol_id" required>
+                            <option value="">Cargando roles...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="estado">Estado de la Cuenta</label>
+                        <select id="estado" required>
+                            <option value="Activo">Activo (Habilitado)</option>
+                            <option value="Inactivo">Inactivo (Bloqueado)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="password">Contraseña de Acceso <span id="pwdHint" style="font-weight: normal; color: #64748b; font-size: 12px;">*</span></label>
+                    <input type="password" id="password" placeholder="Mínimo 6 caracteres" minlength="6">
+                    <small id="pwdEditNotice" style="display: none; color: #64748b; font-size: 11px;">Dejar en blanco si desea conservar la contraseña actual.</small>
+                </div>
+
+                <p id="formErrorUsuario" class="error-message" style="display: none; margin-bottom: 15px;"></p>
+
+                <div class="modal-buttons">
+                    <button type="button" id="btnCancelarUsuario" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Usuario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/usuarios.js"></script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Órdenes de Producción | Sistema de Gestión</title>
+    <link rel="stylesheet" href="../css/style.css?v=2.6">
+</head>
+<body>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <div>
+            <h1>🧵 Órdenes de Producción y Taller</h1>
+            <p>Control de Lotes de Confección, Insumos (MPD) y Mano de Obra (MOD)</p>
+        </div>
+        <div class="user-section">
+            <span class="user-badge" id="usuarioActivo">Usuario: Administrador</span>
+            <span class="badge badge-activo" id="rolActivo">Rol: Administrador</span>
+            <button id="btnCerrarSesion" class="btn btn-secondary">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="container">
+
+        <!-- NAVEGACIÓN RÁPIDA -->
+        <nav style="margin-bottom: 20px; font-size: 14px;">
+            <a href="../index.html" style="color: #2563eb; text-decoration: none; font-weight: bold;">← Panel Principal</a>
+            <span style="color: #94a3b8; margin: 0 8px;">/</span>
+            <span style="color: #64748b; font-weight: bold;">Órdenes de Producción</span>
+        </nav>
+
+        <div class="page-header">
+            <div>
+                <h2>Control de Órdenes y Fichas Técnicas</h2>
+                <p>Monitoreo integral de corte, armado, costura, insumos consumidos y costos de personal.</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <a href="costos.html" class="btn btn-secondary" style="background-color: #dc2626; color: white; border: none;">💰 Hoja de Costos</a>
+                <button id="btnNuevo" class="btn btn-primary">+ Nueva Orden de Trabajo</button>
+            </div>
+        </div>
+
+        <!-- HERRAMIENTAS -->
+        <section class="toolbar">
+            <input type="search" id="buscarOrden" placeholder="Buscar por N° de orden, prenda o estado...">
+            <div>
+                <button type="button" onclick="window.print()" class="btn btn-secondary">🖨️ Imprimir Listado</button>
+            </div>
+        </section>
+
+        <!-- TABLA PRINCIPAL DE ÓRDENES -->
+        <section class="table-container">
+            <table class="crud-table">
+                <thead>
+                    <tr>
+                        <th style="width: 40px;">ID</th>
+                        <th>N° Orden</th>
+                        <th>Prenda a Fabricar</th>
+                        <th>Talla / Color</th>
+                        <th>Cantidad</th>
+                        <th>Insumos (MPD)</th>
+                        <th>Mano Obra (MOD)</th>
+                        <th>Estado Actual</th>
+                        <th>Responsable</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaBody"></tbody>
+            </table>
+            <p id="mensajeVacio" class="empty-message">No hay órdenes de producción registradas.</p>
+        </section>
+    </main>
+
+    <!-- MODAL 1: NUEVA / EDITAR CABECERA DE ORDEN -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal">
+            <h3 id="modalTitulo">Nueva Orden de Producción</h3>
+            <p id="avisoOrdenCancelada" style="display: none; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 6px; padding: 8px 10px; font-size: 13px; margin: 0 0 12px 0;">
+                Esta orden está cancelada. Solo se pueden editar las observaciones; el resto de los datos operativos está bloqueado.
+            </p>
+            <form id="produccionForm">
+                <input type="hidden" id="ordenId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="numero_orden">N° de Orden *</label>
+                        <input type="text" id="numero_orden" placeholder="Ej: ORD-2026-002" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="producto_id">Prenda a Confeccionar *</label>
+                        <select id="producto_id" required>
+                            <option value="">Cargando catálogo...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cantidad">Cantidad a Producir (Prendas) *</label>
+                        <input type="number" id="cantidad" min="1" step="1" placeholder="Ej: 100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="estado">Estado del Lote</label>
+                        <select id="estado" required>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="en_corte">En Corte</option>
+                            <option value="en_costura">En Costura</option>
+                            <option value="en_acabados">En Acabados</option>
+                            <option value="terminado">Terminado</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fecha_inicio">Fecha de Inicio</label>
+                        <input type="date" id="fecha_inicio">
+                    </div>
+                    <div class="form-group">
+                        <label for="fecha_entrega">Fecha de Entrega Estimada</label>
+                        <input type="date" id="fecha_entrega">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="observaciones">Observaciones / Especificaciones Técnicas</label>
+                    <input type="text" id="observaciones" placeholder="Ej: Usar hilo blanco resistente, doble costura en sisas">
+                </div>
+
+                <p id="formError" class="error-message"></p>
+
+                <div class="modal-buttons">
+                    <button type="button" id="btnCancelar" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Orden</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: DETALLE DE INSUMOS (MPD - CONSUMO DE MATERIA PRIMA) -->
+    <div id="modalInsumosOverlay" class="modal-overlay">
+        <div class="modal" style="max-width: 800px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                <div>
+                    <h3 id="tituloModalInsumos">🧵 Insumos y Materia Prima (MPD)</h3>
+                    <p id="subtituloModalInsumos" style="font-size: 13px; color: #64748b; margin-top: 4px;"></p>
+                </div>
+                <button type="button" id="btnCerrarModalInsumos" class="btn btn-secondary" style="padding: 4px 10px;">✕</button>
+            </div>
+
+            <!-- TABLA DE INSUMOS CONSUMIDOS -->
+            <div class="table-container" style="max-height: 250px; overflow-y: auto; margin-bottom: 20px;">
+                <table class="data-table" style="font-size: 13px;">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Insumo / Tela</th>
+                            <th>Categoría</th>
+                            <th style="text-align: right;">Cantidad Usada</th>
+                            <th>Unidad</th>
+                            <th style="text-align: right;">Costo Unit.</th>
+                            <th style="text-align: right;">Subtotal (Bs.)</th>
+                            <th style="text-align: center;">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaInsumosBody"></tbody>
+                </table>
+                <p id="mensajeInsumosVacio" style="display: none; padding: 20px; text-align: center; color: #94a3b8;">
+                    No se han asignado insumos a esta orden todavía.
+                </p>
+            </div>
+
+            <div style="text-align: right; margin-bottom: 20px; padding: 10px; background-color: #f8fafc; border-radius: 6px;">
+                <span style="font-size: 14px; color: #64748b;">Total MPD Consumido:</span>
+                <strong id="totalMpdConsumido" style="font-size: 18px; color: #059669; margin-left: 10px;">0.00 Bs.</strong>
+            </div>
+
+            <!-- FORMULARIO RÁPIDO PARA AGREGAR NUEVO INSUMO -->
+            <form id="formAgregarInsumo" style="background-color: #f1f5f9; padding: 15px; border-radius: 6px;">
+                <h4 style="font-size: 14px; margin-bottom: 10px; color: #1e293b;">➕ Asignar Nuevo Insumo al Lote:</h4>
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2;">
+                        <label for="selectMateriaPrimaInsumo">Materia Prima *</label>
+                        <select id="selectMateriaPrimaInsumo" required>
+                            <option value="">Cargando materias primas...</option>
+                        </select>
+                        <small id="stockInsumoHint" style="color: #2563eb; font-weight: bold;"></small>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="inputCantidadInsumo">Cantidad *</label>
+                        <input type="number" id="inputCantidadInsumo" min="0.01" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="inputCostoUnitInsumo">Costo Unit. (Bs.)</label>
+                        <input type="number" id="inputCostoUnitInsumo" min="0" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group" style="flex: 1; align-self: flex-end;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Asignar</button>
+                    </div>
+                </div>
+                <p id="errorInsumoForm" class="error-message" style="display: none; margin-top: 8px;"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: REGISTRO DE MANO DE OBRA (MOD - TALLER Y OPERARIOS) -->
+    <div id="modalManoObraOverlay" class="modal-overlay">
+        <div class="modal" style="max-width: 800px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                <div>
+                    <h3 id="tituloModalMO">👥 Mano de Obra Directa (MOD)</h3>
+                    <p id="subtituloModalMO" style="font-size: 13px; color: #64748b; margin-top: 4px;"></p>
+                </div>
+                <button type="button" id="btnCerrarModalMO" class="btn btn-secondary" style="padding: 4px 10px;">✕</button>
+            </div>
+
+            <!-- TABLA DE MANO DE OBRA REGISTRADA -->
+            <div class="table-container" style="max-height: 250px; overflow-y: auto; margin-bottom: 20px;">
+                <table class="data-table" style="font-size: 13px;">
+                    <thead>
+                        <tr>
+                            <th>Operario</th>
+                            <th>Cargo</th>
+                            <th>Operación Realizada</th>
+                            <th>Modalidad</th>
+                            <th style="text-align: right;">Horas/Prendas</th>
+                            <th style="text-align: right;">Costo Aplicado (Bs.)</th>
+                            <th>Fecha</th>
+                            <th style="text-align: center;">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaManoObraBody"></tbody>
+                </table>
+                <p id="mensajeMOVacio" style="display: none; padding: 20px; text-align: center; color: #94a3b8;">
+                    No se han registrado tareas de operarios en esta orden.
+                </p>
+            </div>
+
+            <div style="text-align: right; margin-bottom: 20px; padding: 10px; background-color: #f8fafc; border-radius: 6px;">
+                <span style="font-size: 14px; color: #64748b;">Total MOD Acumulado:</span>
+                <strong id="totalModConsumido" style="font-size: 18px; color: #2563eb; margin-left: 10px;">0.00 Bs.</strong>
+            </div>
+
+            <!-- FORMULARIO RÁPIDO PARA AGREGAR MANO DE OBRA -->
+            <form id="formAgregarMO" style="background-color: #f1f5f9; padding: 15px; border-radius: 6px;">
+                <h4 style="font-size: 14px; margin-bottom: 10px; color: #1e293b;">➕ Registrar Tarea de Operario:</h4>
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2;">
+                        <label for="selectEmpleadoMO">Operario / Costurero *</label>
+                        <select id="selectEmpleadoMO" required>
+                            <option value="">Cargando operarios...</option>
+                        </select>
+                        <small id="empleadoTarifaHint" style="color: #0891b2; font-weight: bold;"></small>
+                    </div>
+                    <div class="form-group" style="flex: 2;">
+                        <label for="inputOperacionMO">Operación Realizada *</label>
+                        <input type="text" id="inputOperacionMO" placeholder="Ej: Costura overlock / Corte de tela" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="inputHorasMO">Horas Trabajadas</label>
+                        <input type="number" id="inputHorasMO" min="0" step="0.5" placeholder="0.00" value="0">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="inputPiezasMO">Piezas Confeccionadas</label>
+                        <input type="number" id="inputPiezasMO" min="0" step="1" placeholder="0" value="0">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="inputCostoMO">Costo Aplicado (Bs.) *</label>
+                        <input type="number" id="inputCostoMO" min="0" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group" style="flex: 1; align-self: flex-end;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Registrar</button>
+                    </div>
+                </div>
+                <p id="errorMOForm" class="error-message" style="display: none; margin-top: 8px;"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/produccion.js"></script>
+</body>
+</html>
